@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <title>Path Painter</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1>Path Painter</h1>
+    <div id="main-content">
+        <div id="ui-panel">
+            <div id="controls">
+                <p>Level: <span id="level-display">1</span></p>
+                <button id="reset-button">Reset Level</button>
+                <button id="show-solution-button">Show Solution</button>
+            </div>
+            <div id="rules-display"></div>
+            <div id="secondary-controls">
+                <button id="reset-progress-button">Reset Progress</button>
+            </div>
+        </div>
+        <div id="game-container">
+            <canvas id="game-canvas"></canvas>
+        </div>
+    </div>
+    <div id="win-message" class="hidden modal-overlay">
+        <h2>Level Complete!</h2>
+        <button id="next-level-button">Next Level</button>
+    </div>
+    <div id="new-rule-modal" class="hidden modal-overlay">
+        <h2>New Rule!</h2>
+        <p>From now on, you must fill the entire grid with paths to complete the level.</p>
+        <button id="start-new-rule-level-button">Got it!</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

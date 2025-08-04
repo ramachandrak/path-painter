@@ -1,0 +1,189 @@
+body {
+    /* Use the new, more playful font */
+    font-family: 'Nunito', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Use height 100vh to ensure the layout fills the screen without scrolling */
+    height: 100vh;
+    margin: 0;
+    padding: 15px;
+    box-sizing: border-box;
+    /* A lively gradient background that makes other elements pop */
+    background-color: #e7f0fd; /* Fallback color */
+    background-image: linear-gradient(to top, #accbee 0%, #e7f0fd 100%);
+    color: #333;
+}
+
+/* This is the main container for the UI panel and the game board */
+#main-content {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch; /* Make panel and game container fill height */
+    gap: 30px;
+    width: 100%;
+    max-width: 1400px; /* Cap width on very large screens */
+    flex-grow: 1; /* Allow this container to fill the available vertical space */
+    overflow: hidden; /* Prevent content from spilling out */
+}
+
+h1 {
+    color: #2c3e50;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+}
+
+#game-container {
+    flex-grow: 1; /* Allow it to take up remaining horizontal space */
+    align-self: stretch; /* Make it fill the full height of the parent */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#game-canvas {
+    display: block;
+    /* Add the visual styling directly to the canvas */
+    border: 2px solid #e9ecef;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+#ui-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex-shrink: 0; /* Prevent this panel from shrinking */
+    width: 220px;
+}
+
+#controls {
+    display: flex;
+    flex-direction: column; /* Stack controls vertically */
+    align-items: center;
+    gap: 20px;
+}
+
+#controls p {
+    font-size: 1.2em;
+    font-weight: bold;
+    background-color: #fff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#rules-display {
+    /* Make the rules display consistent with the level display panel */
+    background-color: #fff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    color: #495057;
+    border: 2px dashed #a0b4c9; /* A border color that fits the new theme */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#secondary-controls {
+    margin-top: auto; /* Pushes this to the bottom of the flex container */
+    padding-top: 20px;
+    border-top: 2px dashed #a0b4c9;
+    display: flex;
+    justify-content: center;
+}
+
+button {
+    /* A solid, friendly blue that stands out from the background */
+    background-color: #4A90E2;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1em;
+    font-family: 'Nunito', sans-serif;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: all 0.2s ease-out, opacity 0.3s ease;
+    cursor: pointer;
+}
+
+button:hover {
+    /* Darken the button on hover for clear feedback */
+    background-color: #357ABD;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none; /* Prevent hover effects on disabled buttons */
+}
+
+#reset-progress-button {
+    background-color: transparent;
+    color: #c0392b; /* A muted, dangerous red */
+    border: 2px solid #c0392b;
+    box-shadow: none;
+    padding: 8px 16px; /* Make it slightly smaller */
+}
+
+#reset-progress-button:hover {
+    background-color: #c0392b;
+    color: white;
+    box-shadow: 0 4px 15px rgba(192, 57, 43, 0.4);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Style for modal popups like the win message and new rule alert */
+.modal-overlay {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+/* Specific style for the paragraph inside the new rule modal */
+#new-rule-modal p {
+    max-width: 300px;
+    margin: 15px 0 20px;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* Responsive design for smaller screens (e.g., mobile phones in portrait) */
+@media (max-width: 800px) {
+    body {
+        height: auto; /* Allow body to scroll on mobile if needed */
+        min-height: 100vh;
+    }
+    #main-content {
+        flex-direction: column; /* Stack game on top of controls */
+    }
+    #ui-panel {
+        width: 100%;
+        order: 2; /* Move the UI panel below the game board */
+    }
+    #game-container {
+        order: 1; /* Move the game board above the UI panel */
+        width: 100%;
+        height: 70vw; /* Give the game container a defined height on mobile */
+        max-height: 400px;
+    }
+}
